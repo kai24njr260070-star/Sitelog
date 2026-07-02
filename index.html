@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>N中等部 JST Clock</title>
+  <link rel="stylesheet" href="./style.css">
+</head>
+<body>
+  <div class="entry-splash" data-entry-splash>
+    <div class="entry-splash-card">
+      <img class="entry-splash-logo" src="./assets/clockboard-logo-icon.png" alt="Clock Board ロゴ">
+      <p class="entry-splash-title">Clock Board</p>
+      <p class="entry-splash-subtitle">Create by YOKOHAMACP</p>
+    </div>
+  </div>
+
+  <div class="page-shell">
+    <header class="hero">
+      <div>
+        <h1>N中等部 Clock Board</h1>
+        <p class="hero-credit">Created by N Junior High School YOKOHAMA CP</p>
+      </div>
+      <div class="hero-tools">
+        <a class="hero-link" href="./edit.html">予定変更ページへ</a>
+        <a class="hero-link ghost-button" href="./test.html">テストサイトへ</a>
+        <button class="hero-link" onclick="resetAll()">🔄 リセット</button>
+      </div>
+    </header>
+
+    <main class="dashboard">
+      <section class="panel time-panel" aria-labelledby="clock-title">
+        <div class="panel-heading">
+          <p class="panel-label">現在時刻</p>
+          <span class="badge">JST / UTC+9</span>
+        </div>
+        <h2 id="clock-title" class="clock" data-clock>--:--:--</h2>
+        <p class="date-text" data-date>----年--月--日</p>
+
+        <div class="status-strip">
+          <div>
+            <p class="status-label">現在の時限</p>
+            <p class="status-value" data-current-period>授業外</p>
+          </div>
+          <div>
+            <p class="status-label">次の切り替わりまで</p>
+            <p class="status-value" data-countdown>--分--秒</p>
+          </div>
+        </div>
+
+        <div class="progress-wrap" aria-hidden="true">
+          <div class="progress-bar" data-progress></div>
+        </div>
+      </section>
+
+      <section class="panel focus-panel" aria-labelledby="focus-title">
+        <div class="panel-heading">
+          <p class="panel-label">Upcoming Schedule</p>
+          <span class="badge" data-today-label>MONDAY</span>
+        </div>
+        <h2 id="focus-title" class="section-title">今後の予定</h2>
+        <div class="focus-grid">
+          <article class="focus-card focus-card-main">
+            <p class="status-label">いまの予定</p>
+            <p class="focus-value" data-current-focus>授業外</p>
+            <p class="focus-note" data-current-note>次の予定を待っています。</p>
+          </article>
+          <article class="focus-card">
+            <p class="status-label">次にやること</p>
+            <p class="focus-value focus-value-small" data-next-focus>--</p>
+          </article>
+          <article class="focus-card">
+            <p class="status-label">終わりの会まで</p>
+            <p class="focus-value focus-value-small" data-remaining-count>--</p>
+          </article>
+        </div>
+      </section>
+
+      <section class="panel today-panel" aria-labelledby="today-title">
+        <div class="panel-heading">
+          <p class="panel-label">Today Timeline</p>
+          <span class="badge">One Screen</span>
+        </div>
+        <h2 id="today-title" class="section-title">今日の流れ</h2>
+        <div class="period-list" data-today-schedule></div>
+      </section>
+
+      <section class="panel week-panel" aria-labelledby="week-title">
+        <div class="panel-heading">
+          <p class="panel-label">週間表示</p>
+          <span class="badge">Editable</span>
+        </div>
+        <h2 id="week-title" class="section-title">週間時間割</h2>
+        <div class="week-grid" data-week-grid></div>
+      </section>
+    </main>
+  </div>
+
+  <script type="module" src="./script.js"></script>
+</body>
+</html>

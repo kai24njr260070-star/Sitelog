@@ -1,0 +1,21 @@
+{
+  "manifest_version": 3,
+  "name": "N Chutobu Mini Timer",
+  "version": "1.0.0",
+  "description": "A small floating timer that can be shown on any page.",
+  "permissions": ["storage", "tabs"],
+  "host_permissions": ["<all_urls>"],
+  "background": {
+    "service_worker": "background.js"
+  },
+  "action": {
+    "default_title": "Toggle mini timer"
+  },
+  "content_scripts": [
+    {
+      "matches": ["<all_urls>"],
+      "js": ["content.js"],
+      "run_at": "document_idle"
+    }
+  ]
+}

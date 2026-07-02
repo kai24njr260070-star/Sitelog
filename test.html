@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>N中等部 テストサイト</title>
+  <link rel="stylesheet" href="./style.css">
+</head>
+<body>
+  <div class="page-shell">
+    <header class="hero hero-editor">
+      <div>
+        <p class="eyebrow">Test Site</p>
+        <h1>動作チェック & サウンドテスト</h1>
+      </div>
+      <div class="hero-tools">
+        <a class="hero-link ghost-button" href="./index.html">時計ページへ戻る</a>
+      </div>
+    </header>
+
+    <p class="hero-copy">
+      時計・時間割・保存データをまとめて確認できます。必要な時だけ音を鳴らしてチェックできます。
+    </p>
+
+    <main class="test-layout">
+      <section class="panel test-panel test-panel-wide" aria-labelledby="time-sim-title">
+        <div class="panel-heading">
+          <p class="panel-label">Time Simulation</p>
+          <span class="badge">Clock Copy</span>
+        </div>
+        <h2 id="time-sim-title" class="section-title">テスト用の時計画面</h2>
+
+        <div class="test-controls">
+          <label class="toolbar-field">
+            <span class="toolbar-label">テスト曜日</span>
+            <select class="toolbar-select" data-sim-day></select>
+          </label>
+          <label class="toolbar-field">
+            <span class="toolbar-label">テスト現在時刻</span>
+            <input class="toolbar-input" type="time" data-sim-time step="60">
+          </label>
+          <button class="action-button" type="button" data-run-time-sim>時刻シミュレーション実行</button>
+          <button class="ghost-button" type="button" data-sim-toggle-run>この時刻から動かす</button>
+        </div>
+
+        <div class="test-clock-board">
+          <div class="dashboard test-dashboard">
+            <section class="panel time-panel" aria-labelledby="test-clock-title">
+              <div class="panel-heading">
+                <p class="panel-label">現在時刻</p>
+                <span class="badge">TEST MODE</span>
+              </div>
+              <h2 id="test-clock-title" class="clock" data-sim-current-time>--:--:--</h2>
+              <p class="date-text" data-sim-date>テスト日時</p>
+
+              <div class="status-strip">
+                <div>
+                  <p class="status-label">現在の時限</p>
+                  <p class="status-value" data-sim-current-period>授業外</p>
+                </div>
+                <div>
+                  <p class="status-label">次の切り替わりまで</p>
+                  <p class="status-value" data-sim-countdown>--分--秒</p>
+                </div>
+              </div>
+
+              <div class="progress-wrap" aria-hidden="true">
+                <div class="progress-bar" data-sim-progress></div>
+              </div>
+            </section>
+
+            <section class="panel focus-panel" aria-labelledby="test-focus-title">
+              <div class="panel-heading">
+                <p class="panel-label">Upcoming Schedule</p>
+                <span class="badge" data-sim-today-label>MONDAY</span>
+              </div>
+              <h2 id="test-focus-title" class="section-title">今後の予定</h2>
+              <div class="focus-grid">
+                <article class="focus-card focus-card-main">
+                  <p class="status-label">いまの予定</p>
+                  <p class="focus-value" data-sim-current-focus>授業外</p>
+                  <p class="focus-note" data-sim-current-note>次の予定を待っています。</p>
+                </article>
+                <article class="focus-card">
+                  <p class="status-label">次にやること</p>
+                  <p class="focus-value focus-value-small" data-sim-next-focus>--</p>
+                </article>
+                <article class="focus-card">
+                  <p class="status-label">終わりの会まで</p>
+                  <p class="focus-value focus-value-small" data-sim-remaining-count>--</p>
+                </article>
+              </div>
+            </section>
+
+            <section class="panel today-panel" aria-labelledby="test-today-title">
+              <div class="panel-heading">
+                <p class="panel-label">Today Timeline</p>
+                <span class="badge">Preview</span>
+              </div>
+              <h2 id="test-today-title" class="section-title">今日の流れ</h2>
+              <div class="period-list" data-sim-today-schedule></div>
+            </section>
+
+            <section class="panel week-panel" aria-labelledby="test-week-title">
+              <div class="panel-heading">
+                <p class="panel-label">週間表示</p>
+                <span class="badge">Editable</span>
+              </div>
+              <h2 id="test-week-title" class="section-title">週間時間割</h2>
+              <div class="week-grid" data-sim-week-grid></div>
+            </section>
+          </div>
+        </div>
+
+        <p class="test-summary" data-sim-summary>時刻シミュレーションを実行すると結果が表示されます。</p>
+        <ul class="test-results" data-journal-schedule-list></ul>
+
+        <div class="button-row">
+          <button class="action-button" type="button" data-test-lesson-end-overlay>アニメーションをテスト再生</button>
+          <button class="ghost-button" type="button" data-sim-use-now>現在時刻を入れる</button>
+        </div>
+      </section>
+
+      <section class="panel test-panel" aria-labelledby="system-test-title">
+        <div class="panel-heading">
+          <p class="panel-label">System Test</p>
+          <span class="badge" data-test-badge>未実行</span>
+        </div>
+        <h2 id="system-test-title" class="section-title">全体テスト</h2>
+
+        <div class="button-row">
+          <button class="action-button" type="button" data-run-all-tests>全テスト実行</button>
+          <button class="ghost-button" type="button" data-clear-test-log>結果クリア</button>
+        </div>
+
+        <p class="test-summary" data-test-summary>まだテストは実行されていません。</p>
+        <ul class="test-results" data-test-results></ul>
+      </section>
+
+      <section class="panel test-panel" aria-labelledby="sound-test-title">
+        <div class="panel-heading">
+          <p class="panel-label">Sound Test</p>
+          <span class="badge">Audio</span>
+        </div>
+        <h2 id="sound-test-title" class="section-title">サウンドテスト</h2>
+
+        <div class="button-row">
+          <button class="action-button" type="button" data-sound="beep">通知音</button>
+          <button class="action-button" type="button" data-sound="warning">5分前通知</button>
+          <button class="action-button" type="button" data-sound="chime">チャイム</button>
+          <button class="action-button" type="button" data-sound="alarm">終了アラーム</button>
+          <button class="ghost-button" type="button" data-sound="alert">アラート</button>
+        </div>
+
+        <p class="test-summary" data-sound-status>ボタンを押すと音が鳴ります。</p>
+      </section>
+
+    </main>
+  </div>
+
+  <script type="module" src="./test.js"></script>
+</body>
+</html>

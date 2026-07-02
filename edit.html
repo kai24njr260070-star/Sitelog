@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>N中等部 予定変更</title>
+  <link rel="stylesheet" href="./style.css">
+</head>
+<body>
+  <div class="page-shell">
+    <header class="hero hero-editor">
+      <div>
+        <p class="eyebrow">Schedule Editor</p>
+        <h1>予定変更ページ</h1>
+      </div>
+      <div class="hero-tools">
+        <a class="hero-link" href="./index.html">時計ページへ戻る</a>
+      </div>
+    </header>
+
+    <p class="hero-copy">
+      曜日ごとの予定を自由に編集できます。保存した内容と進行状況は、このブラウザにそのまま残ります。
+    </p>
+
+    <main class="editor-layout">
+      <section class="panel editor-panel" aria-labelledby="editor-title">
+        <div class="panel-heading">
+          <p class="panel-label">Edit</p>
+          <span class="badge" data-progress-note>保存済み進行状況 0/0</span>
+        </div>
+        <h2 id="editor-title" class="section-title" data-editor-title>月曜日の予定変更</h2>
+
+        <div class="day-tabs" data-day-tabs></div>
+        <div class="editor-list" data-editor-list></div>
+
+        <div class="button-row">
+          <button class="ghost-button" type="button" data-add-slot>この曜日に予定を追加</button>
+          <button class="action-button" type="button" data-save-day>この曜日を保存</button>
+          <button class="ghost-button" type="button" data-reset-schedule>保存済みデータをデフォルトに戻す</button>
+          <button class="ghost-button" type="button" data-reset-progress>進行状況をリセット</button>
+        </div>
+
+        <p class="editor-status" data-editor-status></p>
+      </section>
+    </main>
+  </div>
+
+  <script type="module" src="./editor.js"></script>
+</body>
+</html>
