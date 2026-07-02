@@ -11,7 +11,6 @@ import {
   timeFormatter,
   resetSchedule
 } from "./shared.js";
-import { installFloatingTimer } from "./floating_timer.js";
 
 const clockEl = document.querySelector("[data-clock]");
 const dateEl = document.querySelector("[data-date]");
@@ -26,11 +25,9 @@ const currentNoteEl = document.querySelector("[data-current-note]");
 const nextFocusEl = document.querySelector("[data-next-focus]");
 const remainingCountEl = document.querySelector("[data-remaining-count]");
 
-const PATCH_NOTES_VERSION = "Release 3.0.2 修正アプデ ";
+const PATCH_NOTES_VERSION = "Release 3.0.1 修正アプデ ";
 const PATCH_NOTES_ITEMS = [
-  "ミニクロックを追加しました",
-  "もっと軽量化されました",
-  "次なるアイデアを探しています…これを見たTAさんメンターさんはアイデアを僕にください",
+  "終わりの会の時間などを変更しました",
   
   
 ];
@@ -1323,7 +1320,6 @@ scheduleFiveMinuteResync();
 initScreenWakeLock();
 initPatchNotes();
 initFullscreenTimerOverlay();
-installFloatingTimer();
 initStartupUxSkipOnInternalNavigation();
 if (shouldSkipStartupUxOnce()) {
   consumeStartupUxSkipOnce();

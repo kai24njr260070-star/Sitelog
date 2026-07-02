@@ -10,7 +10,6 @@ import {
   resetProgress,
   updateSchedule
 } from "./shared.js";
-import { installFloatingTimer } from "./floating_timer.js";
 
 const dayTabsEl = document.querySelector("[data-day-tabs]");
 const editorListEl = document.querySelector("[data-editor-list]");
@@ -379,4 +378,3 @@ function initializeEditor() {
 }
 
 initializeEditor();
-installFloatingTimer();

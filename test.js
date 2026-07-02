@@ -10,7 +10,6 @@ import {
   parseTimeToMinutes,
   timeFormatter
 } from "./shared.js";
-import { installFloatingTimer } from "./floating_timer.js";
 
 
 const simDayEl = document.querySelector("[data-sim-day]");
@@ -837,4 +836,3 @@ for (const button of soundButtons) {
 
 clearResults();
 initializeTimeSimulation();
-installFloatingTimer();
