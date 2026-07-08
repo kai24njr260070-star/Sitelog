@@ -424,6 +424,66 @@ export function createCollabSplash() {
     particlesEl.append(p);
   }
 
+  // Canvas-based glitch blocks synchronized with CSS animation phases
+  const leftCard = el.querySelector(".logo-left .collab-logo-card");
+  if (leftCard) {
+    const canvas = document.createElement("canvas");
+    canvas.style.cssText = "position:absolute;inset:0;z-index:20;pointer-events:none;border-radius:28px;width:100%;height:100%;";
+    leftCard.appendChild(canvas);
+
+    const COLORS = [
+      "rgba(255,0,0,0.75)", "rgba(0,255,255,0.75)", "rgba(255,0,255,0.6)",
+      "rgba(0,255,0,0.5)", "rgba(255,255,255,0.9)", "rgba(0,0,0,0.95)",
+      "rgba(255,200,0,0.65)", "rgba(79,195,247,0.8)"
+    ];
+
+    function drawGlitch(intensity = 1) {
+      canvas.width = leftCard.offsetWidth;
+      canvas.height = leftCard.offsetHeight;
+      const ctx = canvas.getContext("2d");
+      ctx.clearRect(0, 0, canvas.width, canvas.height);
+      const blocks = Math.floor((4 + Math.random() * 10) * intensity);
+      for (let i = 0; i < blocks; i++) {
+        const color = COLORS[Math.floor(Math.random() * COLORS.length)];
+        const x = Math.random() * canvas.width;
+        const y = Math.random() * canvas.height;
+        const w = 6 + Math.random() * 90 * intensity;
+        const h = 2 + Math.random() * 14;
+        ctx.fillStyle = color;
+        ctx.fillRect(x, y, w, h);
+        if (Math.random() > 0.55) {
+          ctx.fillStyle = `rgba(255,255,255,${0.08 + Math.random() * 0.25})`;
+          ctx.fillRect(0, y + Math.random() * 8, canvas.width, 1 + Math.random() * 3);
+        }
+        if (Math.random() > 0.78) {
+          ctx.fillStyle = `rgba(0,0,0,${0.3 + Math.random() * 0.5})`;
+          ctx.fillRect(0, Math.random() * canvas.height, canvas.width, 2 + Math.random() * 6);
+        }
+      }
+    }
+
+    function runGlitchBurst(durationMs, intensity, clearAfter = true) {
+      const end = Date.now() + durationMs;
+      const tick = () => {
+        if (Date.now() >= end) {
+          if (clearAfter) {
+            canvas.width = leftCard.offsetWidth;
+            canvas.height = leftCard.offsetHeight;
+          }
+          return;
+        }
+        drawGlitch(intensity);
+        window.setTimeout(tick, 30 + Math.random() * 40);
+      };
+      tick();
+    }
+
+    window.setTimeout(() => runGlitchBurst(200, 1), 875);
+    window.setTimeout(() => runGlitchBurst(280, 1.8), 1540);
+    window.setTimeout(() => runGlitchBurst(220, 2.5, true), 1960);
+    window.setTimeout(() => canvas.remove(), 2300);
+  }
+
   return el;
 }
 
