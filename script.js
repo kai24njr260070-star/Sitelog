@@ -25,15 +25,15 @@ const currentNoteEl = document.querySelector("[data-current-note]");
 const nextFocusEl = document.querySelector("[data-next-focus]");
 const remainingCountEl = document.querySelector("[data-remaining-count]");
 
-const PATCH_NOTES_VERSION = "Ver null";
+const PATCH_NOTES_VERSION = "Ver YoshiYoshi Collaboration";
 const PATCH_NOTES_ITEMS = [
-  "現在、このバージョンには修正不可能な不具合を起こしております",
-  "7/2 11:15:06に新バージョンに移行したためURLの変更をお願いします",
-  "https://clockboard.pages.dev/",
-  "何か不明な点などあればslack @K.Kaiに連絡をお願いします",
-  "迷惑をおかけし申し訳ございません"
-  
-  
+  "現在、このバージョンではYoshiYoshiとコラボをしています！",
+  "このコラボ期間中ではデザインが全て刷新されていたり",
+  "休み時間中にコラボムービーが流れたりなど",
+  "隠れ要素もあったりするかも？？？？？？",
+  "コラボが終わると元に戻るのでご了承を！"
+
+
 ];
 const STARTUP_UX_SKIP_ONCE_KEY = `nchutobu-clock-startup-skip-once-${PATCH_NOTES_VERSION}`;
 
@@ -205,7 +205,7 @@ function runFullscreenTimerTick() {
     }
     syncFullscreenTimerDisplay();
     setFullscreenTimerStatus("タイマーが終了しました。", "success");
-    playFullscreenTimerCompleteSound().catch(() => {});
+    playFullscreenTimerCompleteSound().catch(() => { });
   }, 33);
 }
 
@@ -665,7 +665,7 @@ function createCollabSplash() {
   return el;
 }
 
-function showCollabSplash(onComplete = () => {}) {
+function showCollabSplash(onComplete = () => { }) {
   const el = createCollabSplash();
 
   function dismiss() {
@@ -700,7 +700,7 @@ function showCollabSplash(onComplete = () => {}) {
         background: #000; pointer-events: none;
       `;
       document.body.appendChild(blackout);
-      
+
       el.remove();
       onComplete();
 
@@ -732,7 +732,7 @@ function runStartupAfterSplash() {
   });
 }
 
-function initEntrySplash(onComplete = () => {}) {
+function initEntrySplash(onComplete = () => { }) {
   const splashEl = document.querySelector("[data-entry-splash]");
   if (!splashEl) {
     onComplete();
@@ -998,9 +998,9 @@ function showLessonEndOverlay(now, slotEndSeconds) {
 
     if (remainingSeconds !== lastPlayedRemainingSeconds) {
       if (remainingSeconds >= 1 && remainingSeconds <= 5) {
-        playLessonEndTickSound().catch(() => {});
+        playLessonEndTickSound().catch(() => { });
       } else if (remainingSeconds === 0) {
-        playLessonEndFinalSound().catch(() => {});
+        playLessonEndFinalSound().catch(() => { });
       }
 
       lastPlayedRemainingSeconds = remainingSeconds;
@@ -1198,7 +1198,7 @@ function syncPresentationMode() {
   document.body.classList.toggle("timer-presentation-mode", fullscreenMode === "timer");
 
   if (isFullscreen) {
-    requestScreenWakeLock().catch(() => {});
+    requestScreenWakeLock().catch(() => { });
   }
 
   if (shouldOpenTimerAfterFullscreen) {
@@ -1308,7 +1308,7 @@ function updateClock() {
 
     if (shouldNotify && !triggeredWarnings.has(warningKey)) {
       triggeredWarnings.add(warningKey);
-      playJournalAlertSound().catch(() => {});
+      playJournalAlertSound().catch(() => { });
     }
 
     currentPeriodEl.textContent = showJournalText
@@ -1333,7 +1333,7 @@ function updateClock() {
     currentFocusEl.textContent = "開始前";
     currentNoteEl.textContent = `${nextSlot.start} から ${nextSlot.name} が始まります。`;
     nextFocusEl.textContent = formatNextFocus(nextSlot);
-    
+
   } else {
     currentPeriodEl.textContent = "授業時間外";
     currentFocusEl.textContent = completedCount > 0 ? "終了しました" : "本日の授業はありません";
@@ -1348,7 +1348,7 @@ function updateClock() {
 
   const adHudClockEl = document.querySelector("[data-ad-hud-clock]");
   if (adHudClockEl) adHudClockEl.textContent = timeFormatter.format(now);
-  
+
   const adHudCountdownEl = document.querySelector("[data-ad-hud-countdown]");
   if (adHudCountdownEl) adHudCountdownEl.textContent = formatRemaining(countdownTargetSeconds);
 
@@ -1358,7 +1358,7 @@ function updateClock() {
       const nextSlot = schedule[nextIndex];
       const prevSlot = schedule[nextIndex - 1];
       const breakMinutes = parseTimeToMinutes(nextSlot.start) - parseTimeToMinutes(prevSlot.end);
-      
+
       // 10分休みのうち、5分経過後（残り5分以下）になったら表示する
       if (breakMinutes === 10 && countdownTargetSeconds > 0 && countdownTargetSeconds <= 300) {
         if (window.lastAutoAdIndex !== nextIndex) {
@@ -1415,7 +1415,7 @@ function scheduleWakeLockRetry(delay = 20000) {
 
   clearWakeLockRetryTimer();
   wakeLockRetryTimerId = window.setTimeout(() => {
-    requestScreenWakeLock().catch(() => {});
+    requestScreenWakeLock().catch(() => { });
   }, delay);
 }
 
@@ -1460,31 +1460,31 @@ function initScreenWakeLock() {
     return;
   }
 
-  requestScreenWakeLock().catch(() => {});
+  requestScreenWakeLock().catch(() => { });
 
   document.addEventListener("visibilitychange", () => {
     if (document.visibilityState === "visible") {
-      requestScreenWakeLock().catch(() => {});
+      requestScreenWakeLock().catch(() => { });
       return;
     }
 
-    releaseScreenWakeLock().catch(() => {});
+    releaseScreenWakeLock().catch(() => { });
   });
 
   window.addEventListener("focus", () => {
-    requestScreenWakeLock().catch(() => {});
+    requestScreenWakeLock().catch(() => { });
   });
 
   document.addEventListener("pointerdown", () => {
-    requestScreenWakeLock().catch(() => {});
+    requestScreenWakeLock().catch(() => { });
   }, { passive: true });
 
   document.addEventListener("keydown", () => {
-    requestScreenWakeLock().catch(() => {});
+    requestScreenWakeLock().catch(() => { });
   });
 
   window.addEventListener("beforeunload", () => {
-    releaseScreenWakeLock().catch(() => {});
+    releaseScreenWakeLock().catch(() => { });
   });
 }
 
@@ -1566,15 +1566,15 @@ window.toggleYoshiAd = function () {
   const splash = createCollabSplash();
   const okBtn = splash.querySelector("[data-collab-ok]");
   if (okBtn) okBtn.remove();
-  
+
   // 他の要素の上に強制表示
   splash.style.zIndex = "99990";
   document.body.appendChild(splash);
-  
+
   // 入場アニメーション
   void splash.offsetWidth;
   splash.classList.add("is-entering");
-  
+
   window.setTimeout(() => {
     splash.classList.remove("is-entering");
     splash.classList.add("is-visible");
@@ -1588,14 +1588,14 @@ window.toggleYoshiAd = function () {
       background: #000; opacity: 0; transition: opacity 0.8s ease; pointer-events: none;
     `;
     document.body.appendChild(fadeBlackout);
-    
+
     void fadeBlackout.offsetWidth;
     fadeBlackout.style.opacity = "1";
 
     // 3. 暗転完了後、コラボ画面を消して10秒間の広告を表示
     window.setTimeout(() => {
       splash.remove();
-      
+
       const adOverlay = document.getElementById("yoshiAdOverlay");
       if (adOverlay) {
         adOverlay.classList.add("is-active");
@@ -1620,7 +1620,7 @@ window.toggleYoshiAd = function () {
 
         // 広告カードをちょっと縮小させて消す
         const card = adOverlay.querySelector(".yoshi-ad-card");
-        if(card) {
+        if (card) {
           card.style.transition = "transform 0.4s cubic-bezier(0.7,0,0.84,0), opacity 0.4s ease";
           card.style.transform = "scale(1.08)";
           card.style.opacity = "0";
@@ -1634,11 +1634,11 @@ window.toggleYoshiAd = function () {
             background: #000; pointer-events: none;
           `;
           document.body.appendChild(exitBlackout);
-          
+
           burst.remove();
           if (adOverlay) {
             adOverlay.classList.remove("is-active");
-            if(card) {
+            if (card) {
               card.style.transition = "";
               card.style.transform = "";
               card.style.opacity = "";
