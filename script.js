@@ -485,17 +485,29 @@ function getPatchNotesOverlay() {
     return overlayEl;
   }
 
-  const listHtml = PATCH_NOTES_ITEMS.map((item) => `<li>${escapeHtml(item)}</li>`).join("");
+  const listHtml = PATCH_NOTES_ITEMS.map((item) => {
+    // URL items get rendered as clickable chips
+    if (item.startsWith("http")) {
+      return `<li><a class="pn-url-chip" href="${escapeHtml(item)}" target="_blank" rel="noopener">🔗 ${escapeHtml(item)}</a></li>`;
+    }
+    return `<li>${escapeHtml(item)}</li>`;
+  }).join("");
 
   overlayEl = document.createElement("div");
   overlayEl.className = "patch-notes-overlay";
   overlayEl.innerHTML = `
     <section class="patch-notes-card" role="dialog" aria-modal="true" aria-labelledby="patch-notes-title">
-      <p class="patch-notes-label">UPDATE INFO</p>
-      <h2 id="patch-notes-title" class="patch-notes-title">ClockBoardが更新されました</h2>
-      <p class="patch-notes-version">Version ${PATCH_NOTES_VERSION} の更新内容</p>
-      <ul class="patch-notes-list">${listHtml}</ul>
-      <button class="patch-notes-close" type="button" data-patch-notes-close>確認しました</button>
+      <div class="patch-notes-header">
+        <p class="patch-notes-label">// SYSTEM LOG — UPDATE INFO</p>
+        <h2 id="patch-notes-title" class="patch-notes-title">ClockBoard が更新されました</h2>
+        <p class="patch-notes-version">${escapeHtml(PATCH_NOTES_VERSION)}</p>
+      </div>
+      <div class="patch-notes-body">
+        <ul class="patch-notes-list">${listHtml}</ul>
+      </div>
+      <div class="patch-notes-footer">
+        <button class="patch-notes-close" type="button" data-patch-notes-close>確認しました — CONFIRM</button>
+      </div>
     </section>
   `;
 
@@ -1220,29 +1232,11 @@ function getFullscreenCurtain() {
 }
 
 async function playFullscreenTransition() {
-  const curtainEl = getFullscreenCurtain();
-  curtainEl.classList.remove("is-leaving", "is-entering");
-  curtainEl.classList.add("is-active");
-  void curtainEl.offsetWidth;
-  curtainEl.classList.add("is-entering");
-
-  await new Promise((resolve) => {
-    window.setTimeout(resolve, 650);
-  });
-
-  curtainEl.classList.remove("is-entering");
+  // No transition animation
 }
 
 async function releaseFullscreenTransition() {
-  const curtainEl = getFullscreenCurtain();
-  curtainEl.classList.remove("is-entering");
-  curtainEl.classList.add("is-leaving");
-
-  await new Promise((resolve) => {
-    window.setTimeout(resolve, 320);
-  });
-
-  curtainEl.classList.remove("is-leaving", "is-active");
+  // No transition animation
 }
 
 async function togglePresentationMode() {
