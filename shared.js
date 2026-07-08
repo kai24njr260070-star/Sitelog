@@ -383,7 +383,7 @@ export function createCollabSplash() {
     <div class="collab-stage">
       <div class="collab-logo-wrap logo-left">
         <div class="collab-logo-card">
-          <img class="collab-logo-img logo-glitch-new" src="./assets/yoshiyoshi-new.png" alt="YoshiYoshi New">
+          <img class="collab-logo-img logo-glitch-new" src="./assets/yoshi.png" alt="YoshiYoshi New">
           <img class="collab-logo-img logo-glitch-old" src="./assets/yoshiyoshi-logo.png" alt="YoshiYoshi" onerror="this.style.opacity='0.3'">
         </div>
         <p class="collab-logo-name">YoshiYoshi</p>
