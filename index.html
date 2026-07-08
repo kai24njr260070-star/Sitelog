@@ -7,6 +7,14 @@
   <link rel="stylesheet" href="./style.css">
 </head>
 <body>
+  <!-- Dynamic Background Effects for Normal Screen -->
+  <div class="bg-effects" aria-hidden="true">
+    <div class="bg-orb bg-orb-1"></div>
+    <div class="bg-orb bg-orb-2"></div>
+    <div class="bg-grid"></div>
+    <div class="bg-particles" id="bgParticles"></div>
+  </div>
+
   <div class="entry-splash" data-entry-splash>
     <div class="entry-splash-card">
       <img class="entry-splash-logo" src="./assets/clockboard-logo-icon.png" alt="Clock Board ロゴ">
@@ -22,6 +30,7 @@
         <p class="hero-credit">Created by N Junior High School YOKOHAMA CP</p>
       </div>
       <div class="hero-tools">
+        <button class="hero-link ghost-button" onclick="toggleYoshiAd()">📢 Yoshi広告</button>
         <a class="hero-link" href="./edit.html">予定変更ページへ</a>
         <a class="hero-link ghost-button" href="./test.html">テストサイトへ</a>
         <button class="hero-link" onclick="resetAll()">🔄 リセット</button>
@@ -94,6 +103,12 @@
         <div class="week-grid" data-week-grid></div>
       </section>
     </main>
+  </div>
+
+  <div class="yoshi-ad-overlay" id="yoshiAdOverlay" aria-hidden="true">
+    <div class="yoshi-ad-card">
+      <img src="./assets/yoshiyoshi-logo.png" alt="YoshiYoshi" class="yoshi-ad-img" onerror="this.style.display='none'">
+    </div>
   </div>
 
   <script type="module" src="./script.js"></script>

@@ -371,3 +371,151 @@ export function resetAllDataAndReload() {
   }
   location.reload();
 }
+
+export function createCollabSplash() {
+  const el = document.createElement("div");
+  el.className = "collab-splash";
+  el.innerHTML = `
+    <div class="collab-particles" data-collab-particles></div>
+    <div class="collab-beam"></div>
+    <div class="collab-orb collab-orb-left"></div>
+    <div class="collab-orb collab-orb-right"></div>
+    <div class="collab-stage">
+      <div class="collab-logo-wrap logo-left">
+        <div class="collab-logo-card">
+          <img class="collab-logo-img" src="./assets/yoshiyoshi-logo.png" alt="YoshiYoshi" onerror="this.style.opacity='0.3'">
+        </div>
+        <p class="collab-logo-name">YoshiYoshi</p>
+      </div>
+      <div class="collab-x-wrap">
+        <div class="collab-x-ring">
+          <span class="collab-x-text">×</span>
+        </div>
+      </div>
+      <div class="collab-logo-wrap logo-right">
+        <div class="collab-logo-card">
+          <img class="collab-logo-img" src="./assets/clockboard-logo-icon.png" alt="Clock Board">
+        </div>
+        <p class="collab-logo-name">Clock Board</p>
+      </div>
+    </div>
+    <div class="collab-tagline-wrap">
+      <p class="collab-tagline">🎉 コラボ開催中！</p>
+      <p class="collab-tagline-sub">YoshiYoshi × Clock Board Special Collaboration</p>
+      <button class="collab-ok-btn" data-collab-ok>OK</button>
+    </div>
+  `;
+  document.body.append(el);
+
+  const particlesEl = el.querySelector("[data-collab-particles]");
+  for (let i = 0; i < 18; i++) {
+    const p = document.createElement("div");
+    p.className = "collab-particle";
+    const size = 4 + Math.random() * 8;
+    p.style.cssText = [
+      `left: ${Math.random() * 100}%`,
+      `width: ${size}px`,
+      `height: ${size}px`,
+      `animation-duration: ${3 + Math.random() * 5}s`,
+      `animation-delay: ${Math.random() * 3}s`,
+      `opacity: ${0.3 + Math.random() * 0.5}`
+    ].join(";");
+    particlesEl.append(p);
+  }
+
+  return el;
+}
+
+export function runCinematicAd() {
+  if (window.isCinematicAdRunning) return;
+  window.isCinematicAdRunning = true;
+
+  const splash = createCollabSplash();
+  const okBtn = splash.querySelector("[data-collab-ok]");
+  if (okBtn) okBtn.remove();
+  
+  splash.style.zIndex = "99990";
+  document.body.appendChild(splash);
+  
+  void splash.offsetWidth;
+  splash.classList.add("is-entering");
+  
+  window.setTimeout(() => {
+    splash.classList.remove("is-entering");
+    splash.classList.add("is-visible");
+  }, 500);
+
+  window.setTimeout(() => {
+    const fadeBlackout = document.createElement("div");
+    fadeBlackout.style.cssText = `
+      position: fixed; inset: 0; z-index: 99995;
+      background: #000; opacity: 0; transition: opacity 0.8s ease; pointer-events: none;
+    `;
+    document.body.appendChild(fadeBlackout);
+    
+    void fadeBlackout.offsetWidth;
+    fadeBlackout.style.opacity = "1";
+
+    window.setTimeout(() => {
+      splash.remove();
+      
+      const adOverlay = document.getElementById("yoshiAdOverlay");
+      if (adOverlay) {
+        adOverlay.classList.add("is-active");
+        adOverlay.style.zIndex = "99992";
+      }
+
+      fadeBlackout.style.opacity = "0";
+      window.setTimeout(() => fadeBlackout.remove(), 800);
+
+      window.setTimeout(() => {
+        const burst = document.createElement("div");
+        burst.style.cssText = `
+          position:fixed; inset:0; z-index:99999;
+          background: radial-gradient(ellipse at center, rgba(255,255,255,0.95) 0%, rgba(79,195,247,0.8) 30%, transparent 70%);
+          opacity:0; pointer-events:none;
+          animation: collab-burst-flash 0.55s cubic-bezier(0.16,1,0.3,1) forwards;
+        `;
+        document.body.appendChild(burst);
+
+        const card = adOverlay ? adOverlay.querySelector(".yoshi-ad-card") : null;
+        if(card) {
+          card.style.transition = "transform 0.4s cubic-bezier(0.7,0,0.84,0), opacity 0.4s ease";
+          card.style.transform = "scale(1.08)";
+          card.style.opacity = "0";
+        }
+
+        window.setTimeout(() => {
+          const exitBlackout = document.createElement("div");
+          exitBlackout.style.cssText = `
+            position: fixed; inset: 0; z-index: 99999;
+            background: #000; pointer-events: none;
+          `;
+          document.body.appendChild(exitBlackout);
+          
+          burst.remove();
+          if (adOverlay) {
+            adOverlay.classList.remove("is-active");
+            if(card) {
+              card.style.transition = "";
+              card.style.transform = "";
+              card.style.opacity = "";
+            }
+          }
+
+          window.setTimeout(() => {
+            exitBlackout.style.animation = "fluorescent-flicker 1.8s ease-out forwards";
+            window.setTimeout(() => {
+              exitBlackout.remove();
+              window.isCinematicAdRunning = false;
+            }, 1900);
+          }, 1200);
+
+        }, 450);
+
+      }, 10000); 
+
+    }, 800);
+
+  }, 3500); 
+}

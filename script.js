@@ -25,9 +25,13 @@ const currentNoteEl = document.querySelector("[data-current-note]");
 const nextFocusEl = document.querySelector("[data-next-focus]");
 const remainingCountEl = document.querySelector("[data-remaining-count]");
 
-const PATCH_NOTES_VERSION = "Release 3.0.1 修正アプデ ";
+const PATCH_NOTES_VERSION = "Ver null";
 const PATCH_NOTES_ITEMS = [
-  "終わりの会の時間などを変更しました",
+  "現在、このバージョンには修正不可能な不具合を起こしております",
+  "7/2 11:15:06に新バージョンに移行したためURLの変更をお願いします",
+  "https://clockboard.pages.dev/",
+  "何か不明な点などあればslack @K.Kaiに連絡をお願いします",
+  "迷惑をおかけし申し訳ございません"
   
   
 ];
@@ -56,6 +60,7 @@ let fullscreenTimerState = null;
 let fullscreenTimerTickTimerId = null;
 let shouldOpenTimerAfterFullscreen = false;
 let fullscreenMode = null;
+let forceAdState = null; // null | "show" | "hide"
 
 const triggeredWarnings = new Set();
 const triggeredAlarms = new Set();
@@ -526,8 +531,126 @@ function initPatchNotes() {
   closeButton?.addEventListener("click", hidePatchNotes);
 }
 
+function createCollabSplash() {
+  const el = document.createElement("div");
+  el.className = "collab-splash";
+  el.innerHTML = `
+    <div class="collab-particles" data-collab-particles></div>
+    <div class="collab-beam"></div>
+    <div class="collab-orb collab-orb-left"></div>
+    <div class="collab-orb collab-orb-right"></div>
+    <div class="collab-stage">
+      <div class="collab-logo-wrap logo-left">
+        <div class="collab-logo-card">
+          <img class="collab-logo-img" src="./assets/yoshiyoshi-logo.png" alt="YoshiYoshi" onerror="this.style.opacity='0.3'">
+        </div>
+        <p class="collab-logo-name">YoshiYoshi</p>
+      </div>
+      <div class="collab-x-wrap">
+        <div class="collab-x-ring">
+          <span class="collab-x-text">×</span>
+        </div>
+      </div>
+      <div class="collab-logo-wrap logo-right">
+        <div class="collab-logo-card">
+          <img class="collab-logo-img" src="./assets/clockboard-logo-icon.png" alt="Clock Board">
+        </div>
+        <p class="collab-logo-name">Clock Board</p>
+      </div>
+    </div>
+    <div class="collab-tagline-wrap">
+      <p class="collab-tagline">🎉 コラボ開催中！</p>
+      <p class="collab-tagline-sub">YoshiYoshi × Clock Board Special Collaboration</p>
+      <button class="collab-ok-btn" data-collab-ok>OK</button>
+    </div>
+  `;
+  document.body.append(el);
+
+  // Generate floating particles
+  const particlesEl = el.querySelector("[data-collab-particles]");
+  for (let i = 0; i < 18; i++) {
+    const p = document.createElement("div");
+    p.className = "collab-particle";
+    const size = 4 + Math.random() * 8;
+    p.style.cssText = [
+      `left: ${Math.random() * 100}%`,
+      `width: ${size}px`,
+      `height: ${size}px`,
+      `animation-duration: ${3 + Math.random() * 5}s`,
+      `animation-delay: ${Math.random() * 3}s`,
+      `opacity: ${0.3 + Math.random() * 0.5}`
+    ].join(";");
+    particlesEl.append(p);
+  }
+
+  return el;
+}
+
+function showCollabSplash(onComplete = () => {}) {
+  const el = createCollabSplash();
+
+  function dismiss() {
+    // Disable button immediately to prevent double-click
+    const okBtn = el.querySelector("[data-collab-ok]");
+    if (okBtn) {
+      okBtn.disabled = true;
+      okBtn.style.pointerEvents = "none";
+    }
+
+    // Stage 1: Burst flash overlay
+    const burst = document.createElement("div");
+    burst.style.cssText = `
+      position:absolute; inset:0; z-index:10;
+      background: radial-gradient(ellipse at center, rgba(255,255,255,0.95) 0%, rgba(79,195,247,0.8) 30%, transparent 70%);
+      opacity:0; pointer-events:none;
+      animation: collab-burst-flash 0.55s cubic-bezier(0.16,1,0.3,1) forwards;
+    `;
+    el.appendChild(burst);
+
+    // Stage 2: While burst plays, shrink logos inward
+    const stage = el.querySelector(".collab-stage");
+    const tagline = el.querySelector(".collab-tagline-wrap");
+    if (stage) stage.style.cssText += "transition: transform 0.4s cubic-bezier(0.7,0,0.84,0), opacity 0.4s ease; transform: scale(1.08); opacity:0;";
+    if (tagline) tagline.style.cssText += "transition: transform 0.3s ease, opacity 0.3s ease; transform: translateY(12px); opacity:0;";
+
+    // Stage 3: Snap to pitch black, then fluorescent flicker on
+    window.setTimeout(() => {
+      const blackout = document.createElement("div");
+      blackout.style.cssText = `
+        position: fixed; inset: 0; z-index: 99999;
+        background: #000; pointer-events: none;
+      `;
+      document.body.appendChild(blackout);
+      
+      el.remove();
+      onComplete();
+
+      // Start flicker after a longer, suspenseful dark pause (1.2 seconds)
+      window.setTimeout(() => {
+        blackout.style.animation = "fluorescent-flicker 1.8s ease-out forwards";
+        window.setTimeout(() => blackout.remove(), 1900);
+      }, 1200);
+
+    }, 450);
+  }
+
+  // Animate in
+  void el.offsetWidth;
+  el.classList.add("is-entering");
+
+  window.setTimeout(() => {
+    el.classList.remove("is-entering");
+    el.classList.add("is-visible");
+  }, 500);
+
+  // Wait for OK button click
+  el.querySelector("[data-collab-ok]")?.addEventListener("click", dismiss);
+}
+
 function runStartupAfterSplash() {
-  showPatchNotes();
+  showCollabSplash(() => {
+    showPatchNotes();
+  });
 }
 
 function initEntrySplash(onComplete = () => {}) {
@@ -1138,6 +1261,7 @@ function updateClock() {
     currentFocusEl.textContent = "開始前";
     currentNoteEl.textContent = `${nextSlot.start} から ${nextSlot.name} が始まります。`;
     nextFocusEl.textContent = formatNextFocus(nextSlot);
+    
   } else {
     currentPeriodEl.textContent = "授業時間外";
     currentFocusEl.textContent = completedCount > 0 ? "終了しました" : "本日の授業はありません";
@@ -1149,6 +1273,23 @@ function updateClock() {
 
   countdownEl.textContent = formatRemaining(countdownTargetSeconds);
   progressEl.style.width = `${Math.max(0, Math.min(progress, 1)) * 100}%`;
+
+  const adOverlay = document.getElementById("yoshiAdOverlay");
+  if (adOverlay) {
+    if (activeIndex === -1 && nextIndex > 0) {
+      const nextSlot = schedule[nextIndex];
+      const prevSlot = schedule[nextIndex - 1];
+      const breakMinutes = parseTimeToMinutes(nextSlot.start) - parseTimeToMinutes(prevSlot.end);
+      
+      // 10分休みのうち、5分経過後（残り5分以下）になったら表示する
+      if (breakMinutes === 10 && countdownTargetSeconds > 0 && countdownTargetSeconds <= 300) {
+        if (window.lastAutoAdIndex !== nextIndex) {
+          window.lastAutoAdIndex = nextIndex;
+          if (window.runCinematicAd) window.runCinematicAd();
+        }
+      }
+    }
+  }
 }
 
 function scheduleNextSecondTick() {
@@ -1290,12 +1431,17 @@ document.addEventListener("keydown", (event) => {
     event.metaKey ||
     event.ctrlKey ||
     event.altKey ||
-    !["f", "t"].includes(event.key.toLowerCase())
+    !["f", "t", "y"].includes(event.key.toLowerCase())
   ) {
     return;
   }
 
   event.preventDefault();
+  if (event.key.toLowerCase() === "y") {
+    if (window.toggleYoshiAd) window.toggleYoshiAd();
+    return;
+  }
+
   if (event.key.toLowerCase() === "f") {
     fullscreenMode = document.fullscreenElement ? null : "clock";
     togglePresentationMode();
@@ -1332,4 +1478,109 @@ window.resetAll = function () {
   console.log("reset押された");
   resetSchedule();
   location.reload();
+};
+
+window.toggleYoshiAd = function () {
+  if (window.isCinematicAdRunning) return;
+  window.isCinematicAdRunning = true;
+
+  // 1. コラボ画面のコピーを作成（OKボタンなし）
+  const splash = createCollabSplash();
+  const okBtn = splash.querySelector("[data-collab-ok]");
+  if (okBtn) okBtn.remove();
+  
+  // 他の要素の上に強制表示
+  splash.style.zIndex = "99990";
+  document.body.appendChild(splash);
+  
+  // 入場アニメーション
+  void splash.offsetWidth;
+  splash.classList.add("is-entering");
+  
+  window.setTimeout(() => {
+    splash.classList.remove("is-entering");
+    splash.classList.add("is-visible");
+  }, 500);
+
+  // 2. 3.5秒後に暗転（フェードトゥブラック）
+  window.setTimeout(() => {
+    const fadeBlackout = document.createElement("div");
+    fadeBlackout.style.cssText = `
+      position: fixed; inset: 0; z-index: 99995;
+      background: #000; opacity: 0; transition: opacity 0.8s ease; pointer-events: none;
+    `;
+    document.body.appendChild(fadeBlackout);
+    
+    void fadeBlackout.offsetWidth;
+    fadeBlackout.style.opacity = "1";
+
+    // 3. 暗転完了後、コラボ画面を消して10秒間の広告を表示
+    window.setTimeout(() => {
+      splash.remove();
+      
+      const adOverlay = document.getElementById("yoshiAdOverlay");
+      if (adOverlay) {
+        adOverlay.classList.add("is-active");
+        adOverlay.style.zIndex = "99992";
+      }
+
+      // 暗転を解除して広告を露出
+      fadeBlackout.style.opacity = "0";
+      window.setTimeout(() => fadeBlackout.remove(), 800);
+
+      // 4. 10秒後に終了アニメーション（バースト → ピカピカ点灯）
+      window.setTimeout(() => {
+        // バーストフラッシュ
+        const burst = document.createElement("div");
+        burst.style.cssText = `
+          position:fixed; inset:0; z-index:99999;
+          background: radial-gradient(ellipse at center, rgba(255,255,255,0.95) 0%, rgba(79,195,247,0.8) 30%, transparent 70%);
+          opacity:0; pointer-events:none;
+          animation: collab-burst-flash 0.55s cubic-bezier(0.16,1,0.3,1) forwards;
+        `;
+        document.body.appendChild(burst);
+
+        // 広告カードをちょっと縮小させて消す
+        const card = adOverlay.querySelector(".yoshi-ad-card");
+        if(card) {
+          card.style.transition = "transform 0.4s cubic-bezier(0.7,0,0.84,0), opacity 0.4s ease";
+          card.style.transform = "scale(1.08)";
+          card.style.opacity = "0";
+        }
+
+        // バーストのピークで真っ暗にスナップし、蛍光灯点滅で復帰
+        window.setTimeout(() => {
+          const exitBlackout = document.createElement("div");
+          exitBlackout.style.cssText = `
+            position: fixed; inset: 0; z-index: 99999;
+            background: #000; pointer-events: none;
+          `;
+          document.body.appendChild(exitBlackout);
+          
+          burst.remove();
+          if (adOverlay) {
+            adOverlay.classList.remove("is-active");
+            if(card) {
+              card.style.transition = "";
+              card.style.transform = "";
+              card.style.opacity = "";
+            }
+          }
+
+          // 1.2秒のタメの後、チカチカ点灯
+          window.setTimeout(() => {
+            exitBlackout.style.animation = "fluorescent-flicker 1.8s ease-out forwards";
+            window.setTimeout(() => {
+              exitBlackout.remove();
+              window.isCinematicAdRunning = false;
+            }, 1900);
+          }, 1200);
+
+        }, 450);
+
+      }, 10000); // 10秒間の広告表示
+
+    }, 800);
+
+  }, 3500); // コラボ画面の表示時間（3.5秒）
 };
