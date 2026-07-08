@@ -416,6 +416,41 @@ body.has-patch-notes {
   display: block;
 }
 
+.logo-glitch-new {
+  position: absolute;
+  top: 10px;
+  left: 10px;
+  width: calc(100% - 20px);
+  height: calc(100% - 20px);
+  z-index: 1;
+}
+
+.logo-glitch-old {
+  position: relative;
+  z-index: 2;
+  background: inherit;
+}
+
+.collab-splash.is-entering .logo-glitch-old,
+.collab-splash.is-visible .logo-glitch-old {
+  animation: logo-glitch-effect 3.5s forwards;
+}
+
+@keyframes logo-glitch-effect {
+  0%   { opacity: 1; transform: translateX(0); filter: none; }
+  25%  { opacity: 1; transform: translateX(0); filter: none; }
+  26%  { transform: translateX(-6px) skewX(-15deg); filter: hue-rotate(90deg) drop-shadow(4px 0px red); }
+  28%  { transform: translateX(6px) skewX(10deg); filter: hue-rotate(-90deg) drop-shadow(-4px 0px cyan); }
+  30%  { transform: translateX(0) skewX(0); filter: none; }
+  45%  { opacity: 1; filter: none; transform: translateY(0); }
+  46%  { transform: translateY(-4px) skewY(5deg); filter: contrast(200%); }
+  48%  { transform: translateY(4px) skewY(-5deg); filter: contrast(150%) blur(2px); }
+  50%  { opacity: 1; transform: translateY(0); filter: none; }
+  58%  { opacity: 1; transform: scale(1); filter: none; }
+  60%  { opacity: 0; transform: scale(1.15); filter: brightness(2) contrast(3); }
+  100% { opacity: 0; display: none; }
+}
+
 .collab-logo-name {
   font-size: clamp(1rem, 2.4vw, 1.6rem);
   font-weight: 900;
