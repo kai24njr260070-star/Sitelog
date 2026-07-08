@@ -578,5 +578,5 @@ export function runCinematicAd() {
 
     }, 800);
 
-  }, 3500); 
+  }, 5000); 
 }
