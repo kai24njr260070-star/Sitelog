@@ -33,44 +33,39 @@ body {
   z-index: -1;
   pointer-events: none;
   overflow: hidden;
-  background: linear-gradient(180deg, var(--bg), #b3e5fc 55%, #81d4fa 100%);
-}
-
-.bg-orb {
-  position: absolute;
-  border-radius: 50%;
-  filter: blur(80px);
-  opacity: 0.5;
-  animation: bg-orb-drift 20s ease-in-out infinite alternate;
-}
-
-.bg-orb-1 {
-  width: 60vw;
-  height: 60vw;
-  top: -20vw;
-  left: -10vw;
-  background: radial-gradient(circle, rgba(3, 169, 244, 0.4), transparent 70%);
-}
-
-.bg-orb-2 {
-  width: 50vw;
-  height: 50vw;
-  bottom: -10vw;
-  right: -10vw;
-  background: radial-gradient(circle, rgba(129, 212, 250, 0.5), transparent 70%);
-  animation-delay: -7s;
+  background:
+    radial-gradient(ellipse 80% 60% at 15% 50%, rgba(3, 169, 244, 0.45) 0%, transparent 65%),
+    radial-gradient(ellipse 80% 60% at 85% 50%, rgba(0, 150, 220, 0.38) 0%, transparent 65%),
+    radial-gradient(ellipse 60% 40% at 50% 20%, rgba(79, 195, 247, 0.25) 0%, transparent 70%),
+    linear-gradient(160deg, #010d1a 0%, #011e36 30%, #013a60 60%, #011e36 100%);
 }
 
 .bg-grid {
   position: absolute;
   inset: -100px;
   background-image:
-    linear-gradient(rgba(255, 255, 255, 0.3) 1px, transparent 1px),
-    linear-gradient(90deg, rgba(255, 255, 255, 0.3) 1px, transparent 1px);
-  background-size: 80px 80px;
-  transform: perspective(600px) rotateX(60deg) translateY(0);
-  animation: bg-grid-move 15s linear infinite;
-  opacity: 0.15;
+    linear-gradient(rgba(3, 169, 244, 0.15) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(3, 169, 244, 0.15) 1px, transparent 1px);
+  background-size: 60px 60px;
+  animation: bg-grid-drift 12s linear infinite;
+  pointer-events: none;
+}
+
+.bg-scanline {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    to bottom,
+    transparent 0%,
+    rgba(129, 212, 250, 0.05) 10%,
+    rgba(255, 255, 255, 0.2) 50%,
+    rgba(129, 212, 250, 0.05) 90%,
+    transparent 100%
+  );
+  height: 40px;
+  animation: bg-scanline-sweep 8s cubic-bezier(0.4, 0, 0.2, 1) infinite;
+  pointer-events: none;
+  opacity: 0.6;
 }
 
 .bg-particle {
@@ -81,14 +76,14 @@ body {
   animation: bg-particle-rise linear infinite;
 }
 
-@keyframes bg-orb-drift {
-  0% { transform: translate(0, 0) scale(1); }
-  100% { transform: translate(5%, 5%) scale(1.1); }
+@keyframes bg-grid-drift {
+  0% { transform: translate3d(0, 0, 0); }
+  100% { transform: translate3d(60px, 60px, 0); }
 }
 
-@keyframes bg-grid-move {
-  0% { transform: perspective(600px) rotateX(60deg) translateY(0); }
-  100% { transform: perspective(600px) rotateX(60deg) translateY(80px); }
+@keyframes bg-scanline-sweep {
+  0% { transform: translateY(-40px); }
+  100% { transform: translateY(110vh); }
 }
 
 @keyframes bg-particle-rise {
@@ -1505,6 +1500,8 @@ body.timer-presentation-mode .fullscreen-timer-overlay {
   font-size: clamp(2rem, 5vw, 4rem);
   line-height: 0.94;
   letter-spacing: -0.04em;
+  color: #ffffff;
+  text-shadow: 0 0 20px rgba(79, 195, 247, 0.4);
 }
 
 .hero-credit {
@@ -1514,12 +1511,13 @@ body.timer-presentation-mode .fullscreen-timer-overlay {
   gap: 8px;
   padding: 8px 14px;
   border-radius: 999px;
-  background: var(--cool-soft);
-  color: var(--cool);
-  font-size: 0.82rem;
+  background: rgba(0, 0, 0, 0.25);
+  color: #ffffff;
+  font-size: 0.76rem;
   font-weight: 700;
   letter-spacing: 0.08em;
   text-transform: uppercase;
+  backdrop-filter: blur(4px);
 }
 
 .hero-credit::before {
@@ -1536,7 +1534,7 @@ body.timer-presentation-mode .fullscreen-timer-overlay {
   max-width: 720px;
   font-size: 0.96rem;
   line-height: 1.7;
-  color: var(--muted);
+  color: rgba(255, 255, 255, 0.85);
 }
 
 .hero-tools {
