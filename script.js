@@ -1203,7 +1203,18 @@ function getFullscreenCurtain() {
 
   curtainEl = document.createElement("div");
   curtainEl.className = "fullscreen-curtain";
-  curtainEl.innerHTML = `<p class="fullscreen-curtain-text">全画面に切り替えます</p>`;
+  curtainEl.innerHTML = `
+    <div class="fullscreen-curtain-ring fullscreen-curtain-ring-1"></div>
+    <div class="fullscreen-curtain-ring fullscreen-curtain-ring-2"></div>
+    <div class="fullscreen-curtain-ring fullscreen-curtain-ring-3"></div>
+    <div class="fullscreen-curtain-hud">
+      <div class="fullscreen-curtain-icon">⚡</div>
+      <div class="fullscreen-curtain-dataline"></div>
+      <p class="fullscreen-curtain-text">FULL SCREEN MODE</p>
+      <p class="fullscreen-curtain-sub">ACTIVATING DISPLAY SYSTEM</p>
+      <div class="fullscreen-curtain-dataline"></div>
+    </div>
+  `;
   document.body.append(curtainEl);
   return curtainEl;
 }
@@ -1216,7 +1227,7 @@ async function playFullscreenTransition() {
   curtainEl.classList.add("is-entering");
 
   await new Promise((resolve) => {
-    window.setTimeout(resolve, 360);
+    window.setTimeout(resolve, 650);
   });
 
   curtainEl.classList.remove("is-entering");
