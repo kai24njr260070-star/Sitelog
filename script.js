@@ -641,11 +641,11 @@ function createCollabSplash() {
     }
 
     // Phase 1 – RGB split glitch: 875ms, 175ms burst
-    window.setTimeout(() => runGlitchBurst(200, 1), 875);
+    window.setTimeout(() => runGlitchBurst(200, 1.2), 875);
     // Phase 2 – Rapid flicker: 1540ms, heavy 250ms burst
-    window.setTimeout(() => runGlitchBurst(280, 1.8), 1540);
-    // Phase 3 – Final breakdown: 1960ms, max intensity, then vanish
-    window.setTimeout(() => runGlitchBurst(220, 2.5, true), 1960);
+    window.setTimeout(() => runGlitchBurst(280, 2), 1540);
+    // Phase 3 – Final breakdown: 1960ms, extreme intensity, then vanish
+    window.setTimeout(() => runGlitchBurst(220, 5, true), 1960);
     // Clean up canvas after animation
     window.setTimeout(() => canvas.remove(), 2300);
   }

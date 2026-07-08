@@ -478,9 +478,9 @@ export function createCollabSplash() {
       tick();
     }
 
-    window.setTimeout(() => runGlitchBurst(200, 1), 875);
-    window.setTimeout(() => runGlitchBurst(280, 1.8), 1540);
-    window.setTimeout(() => runGlitchBurst(220, 2.5, true), 1960);
+    window.setTimeout(() => runGlitchBurst(200, 1.2), 875);
+    window.setTimeout(() => runGlitchBurst(280, 2), 1540);
+    window.setTimeout(() => runGlitchBurst(220, 5, true), 1960);
     window.setTimeout(() => canvas.remove(), 2300);
   }
 
