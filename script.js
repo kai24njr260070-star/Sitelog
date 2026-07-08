@@ -1274,6 +1274,12 @@ function updateClock() {
   countdownEl.textContent = formatRemaining(countdownTargetSeconds);
   progressEl.style.width = `${Math.max(0, Math.min(progress, 1)) * 100}%`;
 
+  const adHudClockEl = document.querySelector("[data-ad-hud-clock]");
+  if (adHudClockEl) adHudClockEl.textContent = timeFormatter.format(now);
+  
+  const adHudCountdownEl = document.querySelector("[data-ad-hud-countdown]");
+  if (adHudCountdownEl) adHudCountdownEl.textContent = formatRemaining(countdownTargetSeconds);
+
   const adOverlay = document.getElementById("yoshiAdOverlay");
   if (adOverlay) {
     if (activeIndex === -1 && nextIndex > 0) {

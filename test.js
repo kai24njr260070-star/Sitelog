@@ -8,7 +8,8 @@ import {
   getTokyoNow,
   loadState,
   parseTimeToMinutes,
-  timeFormatter
+  timeFormatter,
+  runCinematicAd
 } from "./shared.js";
 
 
@@ -32,6 +33,7 @@ const simRemainingCountEl = document.querySelector("[data-sim-remaining-count]")
 const simSummaryEl = document.querySelector("[data-sim-summary]");
 const journalScheduleListEl = document.querySelector("[data-journal-schedule-list]");
 const testLessonEndOverlayButtonEl = document.querySelector("[data-test-lesson-end-overlay]");
+const testCollabAdButtonEl = document.querySelector("[data-test-collab-ad]");
 
 const runAllTestsButtonEl = document.querySelector("[data-run-all-tests]");
 const clearTestLogButtonEl = document.querySelector("[data-clear-test-log]");
@@ -816,6 +818,12 @@ testLessonEndOverlayButtonEl?.addEventListener("click", () => {
   const timeValue = simTimeEl?.value || "09:00";
   showLessonEndOverlay(timeValue);
   simSummaryEl.textContent = `${timeValue} のアニメーションをテスト再生しました。`;
+  simSummaryEl.dataset.tone = "success";
+});
+
+testCollabAdButtonEl?.addEventListener("click", () => {
+  runCinematicAd();
+  simSummaryEl.textContent = `コラボ広告をテスト再生しました。`;
   simSummaryEl.dataset.tone = "success";
 });
 

@@ -2260,6 +2260,59 @@ body.presentation-mode .week-panel {
   pointer-events: auto;
 }
 
+.yoshi-ad-hud {
+  position: absolute;
+  top: 32px;
+  right: 40px;
+  background: rgba(4, 18, 32, 0.5);
+  backdrop-filter: blur(16px);
+  border: 1px solid rgba(129, 212, 250, 0.2);
+  border-radius: 20px;
+  padding: 16px 24px;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  color: #fff;
+  z-index: 10;
+  box-shadow: 0 12px 40px rgba(0, 0, 0, 0.4), inset 0 0 20px rgba(129, 212, 250, 0.1);
+  text-align: right;
+  opacity: 0;
+  transform: translateX(20px);
+  transition: opacity 0.6s ease, transform 0.6s cubic-bezier(0.2, 0.9, 0.2, 1);
+}
+
+.yoshi-ad-overlay.is-active .yoshi-ad-hud {
+  opacity: 1;
+  transform: translateX(0);
+}
+
+.yoshi-ad-hud-clock {
+  font-size: 2.8rem;
+  font-weight: 800;
+  line-height: 1;
+  letter-spacing: 0.05em;
+  text-shadow: 0 0 16px rgba(129, 212, 250, 0.5);
+}
+
+.yoshi-ad-hud-next {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-top: 6px;
+}
+
+.yoshi-ad-hud-label {
+  font-size: 0.9rem;
+  opacity: 0.8;
+  letter-spacing: 0.15em;
+}
+
+.yoshi-ad-hud-countdown {
+  font-size: 1.4rem;
+  font-weight: 700;
+  color: #81d4fa;
+}
+
 .yoshi-ad-card {
   position: relative;
   width: min(90vw, 420px);
